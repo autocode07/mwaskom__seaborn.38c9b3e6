@@ -238,13 +238,13 @@ class _BasicPlotter(object):
         if palette is None:
             cmap = mpl.cm.get_cmap(plt.rcParams["image.cmap"])
         elif isinstance(palette, mpl.colors.Colormap):
-            cmap = palette
-        else:
             try:
                 cmap = mpl.cm.get_cmap(palette)
             except (ValueError, TypeError):
                 err = "Palette {} not understood"
                 raise ValueError(err)
+        else:
+            cmap = palette
 
         if limits is None:
             limits = data.min(), data.max()
