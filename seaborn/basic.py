@@ -20,7 +20,7 @@ from .palettes import color_palette
 __all__ = ["lineplot", "scatterplot"]
 
 
-class _BasicPlotter(object):
+class _BasicPlotter():
 
     # We could use "line art glyphs" (e.g. "P") on mpl 2
     if LooseVersion(mpl.__version__) >= "2.0":
