@@ -272,7 +272,7 @@ class _BasicPlotter(object):
         if self.size_type == "numeric":
             norm = mpl.colors.Normalize(*self.size_limits, clip=True)
             min_size, max_size = self.size_range
-            return min_size + norm(key) * (max_size - min_size)
+            return norm(key) * (max_size - min_size) + min_size
         elif self.size_type == "categorical":
             return self.sizes[key]
 
