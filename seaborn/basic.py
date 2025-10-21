@@ -262,7 +262,6 @@ class _BasicPlotter(object):
     def color_lookup(self, key):
         """Return the color corresponding to the hue level."""
         if self.hue_type == "numeric":
-            norm = mpl.colors.Normalize(*self.hue_limits, clip=True)
             return self.cmap(norm(key))
         elif self.hue_type == "categorical":
             return self.palette[key]
