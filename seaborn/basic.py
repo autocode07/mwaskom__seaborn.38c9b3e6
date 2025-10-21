@@ -569,35 +569,6 @@ class _LinePlotter(_BasicPlotter):
     _legend_attributes = ["color", "linewidth", "marker", "dashes"]
     _legend_func = "plot"
 
-    def __init__(self,
-                 x=None, y=None, hue=None, size=None, style=None, data=None,
-                 palette=None, hue_order=None, hue_limits=None,
-                 sizes=None, size_order=None, size_limits=None,
-                 dashes=None, markers=None, style_order=None,
-                 units=None, estimator=None, ci=None, n_boot=None,
-                 sort=True, errstyle=None, legend=None):
-
-        plot_data = self.establish_variables(
-            x, y, hue, size, style, units, data
-        )
-
-        self._default_size_range = (
-            np.r_[.5, 2] * mpl.rcParams["lines.linewidth"]
-        )
-
-        self.parse_hue(plot_data["hue"], palette, hue_order, hue_limits)
-        self.parse_size(plot_data["size"], sizes, size_order, size_limits)
-        self.parse_style(plot_data["style"], markers, dashes, style_order)
-
-        self.sort = sort
-        self.estimator = estimator
-        self.ci = ci
-        self.n_boot = n_boot
-        self.errstyle = errstyle
-        self.units = units
-
-        self.legend = legend
-
     def aggregate(self, vals, grouper, units=None):
         """Compute an estimate and confidence interval using grouper."""
         func = self.estimator
